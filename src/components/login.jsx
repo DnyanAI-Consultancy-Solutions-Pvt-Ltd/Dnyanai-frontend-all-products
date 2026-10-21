@@ -77,14 +77,16 @@ function Login() {
 
     try {
       for (const payload of loginAttempts) {
-        // const response = await fetch("http://localhost:8080/api/auth/login", {
-         const response = await fetch("https://dnyanaihelpme-medical-billing-system.hf.space/api/auth/dnyanailogin", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
-        });
+        const response = await fetch(
+          "https://dnyanaihelpme-medical-billing-system.hf.space/api/auth/dnyanailogin",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          }
+        );
 
         const data = await parseResponseBody(response);
 
@@ -146,6 +148,12 @@ function Login() {
     setError(lastError);
   };
 
+  // Mobile Focus Handler for Toggle Button
+  const handleTogglePassword = (e) => {
+    e.preventDefault(); // Prevents mobile browser from stealing/losing input focus
+    setShowPassword((prev) => !prev);
+  };
+
   return (
     <div className="login-page">
       <div className="login-box">
@@ -191,6 +199,8 @@ function Login() {
                   setAdminId(e.target.value);
                   setError("");
                 }}
+                autoCapitalize="none"
+                autoComplete="username"
                 required
               />
             </div>
@@ -213,12 +223,15 @@ function Login() {
                   setPassword(e.target.value);
                   setError("");
                 }}
+                autoCapitalize="none"
+                autoComplete="current-password"
                 required
               />
               <button
                 type="button"
                 className="show-password-btn"
-                onClick={() => setShowPassword((prev) => !prev)}
+                onMouseDown={handleTogglePassword}
+                onTouchStart={handleTogglePassword}
               >
                 {showPassword ? "Hide" : "Show"}
               </button>

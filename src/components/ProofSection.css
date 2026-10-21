@@ -1,11 +1,12 @@
 .proof-section {
   background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 24%),
     linear-gradient(180deg, #041828 0%, #062640 100%);
-  padding: 84px 60px 96px;
+  padding: 84px 60px 96px 50px;
   min-height: 100px;
   font-family: var(--font-family-secondary, Inter, sans-serif);
   width: 100%;
   box-sizing: border-box;
+  overflow-x: hidden; /* Prevents any accidental horizontal scroll */
 }
 
 *, *::before, *::after {
@@ -13,15 +14,13 @@
 }
 
 .proof-inner {
-  max-width: 1400px; /* ५०००px ऐवजी योग्य मॅक्स विड्थ */
+  max-width: 4000px;
   margin: 0 auto;
   width: 100%;
 }
 
 .proof-tag {
   display: inline-flex;
-  /* align-items: center;
-  justify-content: center; */
   background: rgba(79, 209, 255, 0.12);
   color: var(--color-accent-primary, #4fd1ff);
   border: 1px solid rgba(79, 209, 255, 0.18);
@@ -32,7 +31,6 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 24px;
-  margin-left: -80px;
 }
 
 .proof-title {
@@ -51,7 +49,6 @@
   padding: 0;
   display: block;
   word-wrap: break-word;
-   margin-left: -80px;
 }
 
 .proof-description {
@@ -60,7 +57,6 @@
   max-width: 780px;
   color: var(--color-text-secondary, #b8bdd4);
   margin-bottom: 48px;
-   margin-left: -80px;
 }
 
 .proof-grid {
@@ -76,7 +72,7 @@
   border-radius: 28px;
   padding: 32px 28px;
   min-height: 280px;
-  width: 100%; /* ४४५px ची हार्डकोडेड विड्थ काढून फ्लुइड विड्थ दिली */
+  width: 100%;
   display: flex;
   flex-direction: column;
   transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
@@ -101,7 +97,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   width: fit-content;
 }
 
@@ -117,10 +113,6 @@
   font-size: 1rem;
   margin-bottom: 16px;
   margin-right: 10px;
-}
-
-.proof-card .proof-badge {
-  margin-bottom: 24px;
 }
 
 .proof-card h3 {
@@ -164,10 +156,10 @@
 }
 
 /* =========================================================
-   UPDATED RESPONSIVE DESIGN (Desktop, Laptop, Tablet, Mobile)
+   RESPONSIVE DESIGN SYSTEM
    ========================================================= */
 
-/* 1. Large Desktop / Ultra-Wide (1400px and above) */
+/* 1. Large Desktops & Ultra-Wide (1400px and above) */
 @media (min-width: 1400px) {
   .proof-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -178,7 +170,8 @@
 /* 2. Laptops & Medium Screens (1025px - 1280px) */
 @media (max-width: 1280px) {
   .proof-section {
-    padding: 72px 40px 80px;
+    padding-top: 72px;
+    padding-bottom: 80px;
   }
 
   .proof-grid {
@@ -194,11 +187,12 @@
 /* 3. Tablets & Small Laptops (769px - 1024px) */
 @media (max-width: 1024px) {
   .proof-section {
-    padding: 64px 32px 72px;
+    padding-top: 64px;
+    padding-bottom: 72px;
   }
 
   .proof-grid {
-    grid-template-columns: repeat(2, 1fr); /* २ कॉलम्समध्ये स्विच होईल */
+    grid-template-columns: repeat(2, 1fr); /* 2 Columns on Tablet */
     gap: 20px;
   }
 
@@ -210,7 +204,8 @@
 /* 4. Small Tablets & Large Mobiles (561px - 768px) */
 @media (max-width: 768px) {
   .proof-section {
-    padding: 52px 24px 60px;
+    padding-top: 52px;
+    padding-bottom: 60px;
   }
 
   .proof-title {
@@ -218,7 +213,7 @@
   }
 
   .proof-grid {
-    grid-template-columns: 1fr; /* १ कॉलम लेआउट */
+    grid-template-columns: 1fr; /* 1 Column Stack */
     gap: 20px;
   }
 
@@ -228,10 +223,24 @@
   }
 }
 
+@media (max-width: 980px) {
+  .proof-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .proof-section {
+    padding: 56px 16px 72px;
+  }
+}
+
 /* 5. Mobile Devices (Up to 560px) */
 @media (max-width: 560px) {
   .proof-section {
-    padding: 40px 16px 48px;
+    padding-top: 40px;
+    padding-bottom: 48px;
   }
 
   .proof-tag {

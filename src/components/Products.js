@@ -22,6 +22,7 @@ const products = [
       "Smart farming solution for crop monitoring, disease detection, irrigation optimization and yield prediction.",
     button: "Explore Agent →",
     path: "/agriagent",
+    disabled: true,
   },
   {
     id: "bankingagent",
@@ -52,6 +53,7 @@ const products = [
       "End-to-end software development including web apps, APIs, cloud platforms, maintenance and support services.",
     button: "Explore Services →",
     path: "/software-services",
+    disabled: true,
   },
 ];
 
@@ -80,55 +82,73 @@ export default function Products() {
 
         <div className="container">
           <div className="products-grid">
-            {products.map((item, index) => (
-              <div
-                className="service-card"
-                key={index}
-                onClick={() => handleRedirect(item)}
-                style={{ cursor: "pointer" }}
-              >
-                {/* Card Image */}
-                <div className="card-image">
-                  <img src={item.image} alt={item.title} />
-                </div>
+            {products.map((item) => {
+              const isDisabled = Boolean(item.disabled);
 
-                {/* Card Content */}
-                <div className="card-content">
-                  <span className="card-category">{item.category}</span>
-                  <h3>{item.title}</h3>
+              return (
+                <div
+                  className={`service-card${
+                    isDisabled ? " service-card--disabled" : ""
+                  }`}
+                  key={item.id}
+                  aria-disabled={isDisabled}
+                  onClick={
+                    isDisabled ? undefined : () => handleRedirect(item)
+                  }
+                >
+                  {/* Card Image */}
+                  <div className="card-image">
+                    <img src={item.image} alt={item.title} />
+                  </div>
 
-                  <div className="card-footer">
-                    <button
-                      className="discover-btn"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleRedirect(item);
-                      }}
-                    >
-                      Discover more
-                    </button>
-                    <span className="arrow">→</span>
+                  {/* Card Content */}
+                  <div className="card-content">
+                    <span className="card-category">{item.category}</span>
+                    <h3>{item.title}</h3>
+
+                    <div className="card-footer">
+                      <button
+                        className="discover-btn"
+                        disabled={isDisabled}
+                        onClick={
+                          isDisabled
+                            ? undefined
+                            : (e) => {
+                                e.stopPropagation();
+                                handleRedirect(item);
+                              }
+                        }
+                      >
+                        Discover more
+                      </button>
+                      <span className="arrow">→</span>
+                    </div>
+                  </div>
+
+                  {/* Tooltip */}
+                  <div className="card-tooltip">
+                    <div>
+                      <h4>{item.title}</h4>
+                      <p>{item.description}</p>
+                      <button
+                        className="tooltip-btn"
+                        disabled={isDisabled}
+                        onClick={
+                          isDisabled
+                            ? undefined
+                            : (e) => {
+                                e.stopPropagation();
+                                handleRedirect(item);
+                              }
+                        }
+                      >
+                        {item.button}
+                      </button>
+                    </div>
                   </div>
                 </div>
-
-                {/* Tooltip */}
-                <div className="card-tooltip">
-                  <div>
-                    <h4>{item.title}</h4>
-                    <p>{item.description}</p>
-                    <button
-                      className="tooltip-btn"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleRedirect(item);
-                      }}
-                    >
-                      {item.button}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

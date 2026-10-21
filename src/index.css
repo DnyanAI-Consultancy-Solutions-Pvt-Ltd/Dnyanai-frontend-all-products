@@ -108,6 +108,29 @@ p {
   overflow-x: hidden;
 }
 
+/* =========================================================
+   DESKTOP SITE MODE OVERRIDE FIX FOR MOBILE BROWSERS
+   ========================================================= */
+
+@media screen and (max-width: 1200px) {
+  /* मोबाईलवर जेव्हा Desktop Site ऑन केली जाते, तेव्हा बॉडीची रुंदी ऑटोमॅटिक 100vw वर लॉक करा */
+  body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  /* सर्व मेन कंटेनर्सना फिक्स विड्थऐवजी फ्लुइड विड्थ द्या */
+  .login-box,
+  .cw-container,
+  .proof-inner,
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+}
+
 /* ============================================
    NAVBAR
    ============================================ */

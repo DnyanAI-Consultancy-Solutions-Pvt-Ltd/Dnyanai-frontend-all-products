@@ -52,7 +52,7 @@ function BankingAgent() {
         <div className="terms-nav-right">
           <button
             className="nav-contact-btn"
-            onClick={() => (window.location.href = "/contact")}
+            onClick={() => navigate("/contact", { state: { openForm: true } })}
           >
             Contact Us
           </button>

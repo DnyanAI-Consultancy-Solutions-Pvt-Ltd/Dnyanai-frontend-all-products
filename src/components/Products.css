@@ -218,6 +218,10 @@ p {
   box-shadow: 0 26px 62px rgba(15, 23, 42, 0.2);
 }
 
+.service-card--disabled {
+  cursor: default;
+}
+
 .card-image {
   height: 200px;
   overflow: hidden;
@@ -299,6 +303,11 @@ p {
   font-weight: 700;
   cursor: pointer;
   transition: color 0.25s ease;
+}
+
+.discover-btn:disabled,
+.tooltip-btn:disabled {
+  cursor: default;
 }
 
 .service-card:hover .discover-btn,

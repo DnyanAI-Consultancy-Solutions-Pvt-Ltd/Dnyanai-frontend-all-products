@@ -15,7 +15,7 @@
 
 .contact-card {
   width: calc(100% - 32px);
-  max-width: 900px; /* रुंदी ११००px वरून कमी करून ९००px केली आहे */
+  max-width: 1200px;
   background: #e9e7f0;
   border: 1px solid #334155;
   border-radius: 24px;
@@ -193,13 +193,16 @@ button:active {
 }
 
 .toggle-form-btn {
-  margin-top: 20px;
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0;
   background-color: #38bdf8;
   color: #030d16;
   font-weight: 600;
   padding: 12px 24px;
   border-radius: 8px;
   border: none;
+  text-align: center;
   cursor: pointer;
   transition: all 0.3s ease;
 }

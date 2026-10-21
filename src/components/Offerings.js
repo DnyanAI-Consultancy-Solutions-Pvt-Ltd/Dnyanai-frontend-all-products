@@ -5,7 +5,7 @@ import TrainingPlanner from "./TrainingPlanner/TrainingPlanner";
 import SoftwareServices from "./SoftwareServices";
 import "./Offerings.css";
 
-const Offerings = ({ activeOffering, setActiveOffering }) => {
+const Offerings = ({ activeOffering, setActiveOffering, onOpenContact }) => {
   const detailsRef = useRef(null);
 
   useEffect(() => {
@@ -74,7 +74,7 @@ const Offerings = ({ activeOffering, setActiveOffering }) => {
               onClose={() => setActiveOffering(null)}
               onOpenContact={() => {
                 setActiveOffering(null);
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                onOpenContact();
               }}
             />
           )}
@@ -84,7 +84,7 @@ const Offerings = ({ activeOffering, setActiveOffering }) => {
               onClose={() => setActiveOffering(null)}
               onOpenContact={() => {
                 setActiveOffering(null);
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                onOpenContact();
               }}
             />
           )}
@@ -94,7 +94,7 @@ const Offerings = ({ activeOffering, setActiveOffering }) => {
               onClose={() => setActiveOffering(null)}
               onOpenContact={() => {
                 setActiveOffering(null);
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                onOpenContact();
               }}
             />
           )}

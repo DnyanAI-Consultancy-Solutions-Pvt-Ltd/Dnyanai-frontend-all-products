@@ -1,6 +1,6 @@
 
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./PrivacyPage.css";
 
 export default function PrivacyPage() {
@@ -42,12 +42,13 @@ export default function PrivacyPage() {
 
         <h3>Privacy Notice</h3>
 
-        <a
-          href="mailto:hello@dnyanai.com"
+        <Link
+          to="/contact"
+          state={{ openForm: true }}
           className="contact-btn-nav"
         >
           Contact Us
-        </a>
+        </Link>
       </nav>
 
       <section className="privacy-hero">
@@ -143,14 +144,13 @@ export default function PrivacyPage() {
         </p>
 
         <a
-          href="mailto:hello@dnyanai.com"
+          href="mailto:helpme@dnyanai.co.in"
           className="privacy-email-btn"
         >
-          hello@dnyanai.com
+           helpme@dnyanai.co.in
         </a>
       </section>
 
     </div>
   );
 }
-

@@ -72,7 +72,7 @@ function RagCards() {
             <div className="terms-nav-right">
               <button
                 className="nav-contact-btn"
-                onClick={() => navigate("/contact")}
+                onClick={() => navigate("/contact", { state: { openForm: true } })}
               >
                 Contact Us
               </button>
@@ -80,7 +80,7 @@ function RagCards() {
           </nav>
     
           <section className="service-section1">
-            <h1>RAG Products</h1>
+            <h1>AI Accelerator Products</h1>
     
             <div className="container1">
               <div className="products-grid1">
@@ -133,4 +133,3 @@ function RagCards() {
 }
 
 export default RagCards;
-

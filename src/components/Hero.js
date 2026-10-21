@@ -31,9 +31,7 @@ export default function Hero({
         <div className="buttons">
           <button
             className="primary"
-            onClick={() =>
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
-            }
+            onClick={onOpenContact}
           >
             Start a project
           </button>

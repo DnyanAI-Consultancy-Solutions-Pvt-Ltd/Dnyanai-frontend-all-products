@@ -1,9 +1,21 @@
 import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
 import "./ContactForm.css";
 
-export default function ContactForm() {
+export default function ContactForm({ isFormOpen, onFormOpenChange } = {}) {
+  const location = useLocation();
   // फॉर्म शो/हाईड करण्यासाठी स्टेट
-  const [isFormVisible, setIsFormVisible] = useState(false);
+  const [localIsFormVisible, setLocalIsFormVisible] = useState(
+    () => Boolean(location.state?.openForm)
+  );
+  const isControlled = isFormOpen !== undefined;
+  const isFormVisible = isControlled ? isFormOpen : localIsFormVisible;
+  const setIsFormVisible = (isVisible) => {
+    if (!isControlled) {
+      setLocalIsFormVisible(isVisible);
+    }
+    onFormOpenChange?.(isVisible);
+  };
 
   const [formData, setFormData] = useState({
     name: "",
@@ -77,7 +89,7 @@ export default function ContactForm() {
             className="toggle-form-btn" 
             onClick={() => setIsFormVisible(true)}
           >
-            Get In Touch / Open Form
+            Get In Touch - Enquiry Form
           </button>
         )}
 

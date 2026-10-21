@@ -3,9 +3,7 @@ import "./RightSidebar.css";
 
 import { useState } from "react";
 
-import {
-  uploadDocuments,
-} from "../services/api";
+import { uploadDocuments } from "../services/api";
 
 
 function RightSidebar() {
@@ -17,11 +15,6 @@ function RightSidebar() {
     selectedFile,
     setSelectedFile,
   ] = useState(null);
-
-  const [
-    documentType,
-    setDocumentType,
-  ] = useState("cutoff");
 
   const [
     loading,
@@ -129,17 +122,8 @@ function RightSidebar() {
           selectedFile
         );
 
-        console.log(
-          "Document type:",
-          documentType
-        );
-
-
         const response =
-          await uploadDocuments(
-            [selectedFile],
-            documentType
-          );
+          await uploadDocuments([selectedFile]);
 
 
         console.log(
@@ -255,14 +239,7 @@ function RightSidebar() {
 
               type="file"
 
-              accept="
-                .pdf,
-                .doc,
-                .docx,
-                .txt,
-                .csv,
-                .xlsx
-              "
+              accept=".pdf"
 
               onChange={
                 handleFileChange
@@ -308,44 +285,6 @@ function RightSidebar() {
 
             </div>
           )}
-
-
-          {/* =============================================
-              DOCUMENT TYPE
-          ============================================= */}
-
-          <label className="upload-label">
-            Document Type
-          </label>
-
-
-          <select
-            className="document-select"
-
-            value={
-              documentType
-            }
-
-            onChange={(e) =>
-              setDocumentType(
-                e.target.value
-              )
-            }
-
-            disabled={
-              loading
-            }
-          >
-
-            <option value="cutoff">
-              Cutoff
-            </option>
-
-            <option value="general">
-              General
-            </option>
-
-          </select>
 
 
           {/* =============================================

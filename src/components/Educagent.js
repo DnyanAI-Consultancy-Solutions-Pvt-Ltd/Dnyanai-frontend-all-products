@@ -74,7 +74,7 @@ function Educagent() {
         <div className="terms-nav-right">
           <button
             className="nav-contact-btn"
-            onClick={() => navigate("/contact")}
+            onClick={() => navigate("/contact", { state: { openForm: true } })}
           >
             Contact Us
           </button>

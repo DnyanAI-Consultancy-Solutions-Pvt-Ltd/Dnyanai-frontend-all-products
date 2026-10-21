@@ -14,10 +14,12 @@ import CareerCounseling from "../components/CareerCounseling";
 export default function Home() {
   const [activeOffering, setActiveOffering] = useState(null);
   const [showCareerCounselling, setShowCareerCounselling] = useState(false);
+  const [isContactFormOpen, setIsContactFormOpen] = useState(false);
   const [, setActiveSection] = useState("hero");
 
   const openContactSection = () => {
     setShowCareerCounselling(false);
+    setIsContactFormOpen(true);
     setTimeout(() => {
       document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
     }, 0);
@@ -43,6 +45,7 @@ export default function Home() {
         <Offerings
           activeOffering={activeOffering}
           setActiveOffering={setActiveOffering}
+          onOpenContact={openContactSection}
         />
       </section>
 
@@ -61,7 +64,10 @@ export default function Home() {
       <EngageSection onOpenCareerCounselling={() => setShowCareerCounselling(true)} />
 
       <section id="contact">
-        <ContactForm />
+        <ContactForm
+          isFormOpen={isContactFormOpen}
+          onFormOpenChange={setIsContactFormOpen}
+        />
       </section>
 
       {showCareerCounselling && (

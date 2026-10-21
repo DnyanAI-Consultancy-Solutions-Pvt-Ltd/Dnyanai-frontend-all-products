@@ -20,7 +20,7 @@ export default function TermsPage({ setActiveSection }) {
     },
     {
       title: "Availability & Changes",
-      text: "We reserve the right to modify, suspend, or discontinue any content, feature, or service on this website at any time without prior notice. DnyanAI does not guarantee that the website will be available uninterrupted, secure, or error-free."
+      text: "We reserve the right to modify, suspend, or discontinue any content, feature, or service on this website at any time without prior notice."
     }
   ];
 
@@ -52,7 +52,7 @@ export default function TermsPage({ setActiveSection }) {
         <div className="terms-nav-right">
           <button
             className="nav-contact-btn"
-            onClick={() => navigate("/contact")}
+            onClick={() => navigate("/contact", { state: { openForm: true } })}
           >
             Contact Us
           </button>

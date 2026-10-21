@@ -1,3 +1,94 @@
+/* Professional Navbar */
+
+.terms-navbar {
+  height: 80px;
+
+  background: #020817;
+
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 50px;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.terms-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.terms-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+}
+
+.terms-nav-left h3 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.terms-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-back-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+
+  color: white;
+
+  padding: 10px 18px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-back-btn:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.nav-contact-btn {
+  border: none;
+
+  background: linear-gradient(
+    90deg,
+    #38bdf8,
+    #8b5cf6
+  );
+
+  color: white;
+
+  padding: 10px 20px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-contact-btn:hover {
+  transform: translateY(-2px);
+}
+
+
 /* ==========================================================
    AI ACCELERATOR - FULL CSS
 ========================================================== */
